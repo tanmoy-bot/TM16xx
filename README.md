@@ -43,7 +43,7 @@ TM1650 | 8 x 4                | 7 x 4 multi  | DIO/CLK     |
 
 The following chips are fully supported and tested to work: TM1616, TM1618, TM1620, TM1623, TM1624, TM1628, TM1630, TM1637, TM1638, TM1640, TM1650, TM1652, TM1668, TM1680.
 
-The [generic class TM16xxIC](#generic-class-tm16xxic) was added to aupport many more chips: TM1620B, TM1623C, TM1626A, TM1616B, TM1628A, TM1629A, TM1629B, TM1629C, TM1629D, TM1636, TM1639, TM1640B, TM1642, TM1643, TM1665, TM1667. Note that while their features are supported, I don't have them all in my collection and they have not all been tested. Please let me know your findings if you have tested one of them.
+The [generic class TM16xxIC](#generic-class-tm16xxic) was added to support many more chips: TM1620B, TM1623C, TM1626A, TM1616B, TM1628A, TM1629A, TM1629B, TM1629C, TM1629D, TM1636, TM1639, TM1640B, TM1642, TM1643, TM1665, TM1667. Note that while their features are supported, I don't have them all in my collection and they have not all been tested. Please let me know your findings if you have tested one of them.
 
 Note that there are similar chips made by other manufacturers that may be compatible with the Titan Micro chips. For instance: the HBS640 by WINRISE is compatible with the TM1640.
 
@@ -93,7 +93,7 @@ void loop() {
 }
 ```
 
-For the easy to use print() method and more advance display methods you can use the [_TM16xxDisplay_](#tm16xxdisplay-class) class.
+For the easy to use print() method and more advanced display methods you can use the [_TM16xxDisplay_](#tm16xxdisplay-class) class.
 
 The TM16xx chip makes it easy to see if a button is pressed.
 To check if a button was pressed you can use the getButtons() method:
@@ -116,7 +116,7 @@ These untested chips have supported features: TM1620B, TM1623C, TM1626A, TM1616B
 For a full overview of all the chips and their level of support go to [TM16xx chips features and support](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-chips-features-and-support)
 
 ## TM16xxDisplay class
-The _TM16xxDisplay_ class adds some bytes to the memory footprint, but it provides the familiar easy to use print() and println() functions. Next to that it also provides some more advanced display methods. To use that class on top of the base class, all you need to do is instantiate it, refering to the chip specific class:
+The _TM16xxDisplay_ class adds some bytes to the memory footprint, but it provides the familiar easy to use print() and println() functions. Next to that it also provides some more advanced display methods. To use that class on top of the base class, all you need to do is instantiate it, referring to the chip specific class:
 ```C++
 TM1638 module(8, 9, 7);   // DIO=8, CLK=9, STB=7
 TM16xxDisplay display(&module, 8);    // TM16xx object, 8 digits
@@ -145,7 +145,7 @@ If you want you can combine multiple modules into a single TM16xxDisplay object.
 See the [TM16xxDisplay class reference](https://github.com/maxint-rd/TM16xx/wiki/TM16xxDisplay-class-reference) for detailed documentation of the provided methods.
 
 ## TM16xxMatrix class
-The _TM16xxMatrix_ class provides basic methods for using a single LED-matrix module. For more advanced graphics use the [_TM16xxMatrixGFX_](#tm16xxmatrixgfx-class) class. To use the _TM16xxMatrix_ class on top of the base class, all you need to do is instantiate it, refering to the chip specific class:
+The _TM16xxMatrix_ class provides basic methods for using a single LED-matrix module. For more advanced graphics use the [_TM16xxMatrixGFX_](#tm16xxmatrixgfx-class) class. To use the _TM16xxMatrix_ class on top of the base class, all you need to do is instantiate it, referring to the chip specific class:
 ```C++
 TM1640 module(9, 10);    // DIN=9, CLK=10
 #define MATRIX_NUMCOLUMNS 16
@@ -170,7 +170,7 @@ The _TM16xxMatrixGFX_ class implements the popular [Adafruit GFX](https://learn.
 #include <TM16xxMatrixGFX.h>
 ```
 
-Then you can instantiate the TM16xxMatrixGFX class, refering to the chip specific class:
+Then you can instantiate the TM16xxMatrixGFX class, referring to the chip specific class:
 ```C++
 TM1640 module(13, 14);    // For ESP8266/WeMos D1-mini: DIN=D7/13/MOSI, CLK=D5/14/SCK
 #define MATRIX_NUMCOLUMNS 8
@@ -208,7 +208,7 @@ ___NOTE: To use TM16xxMatrixGFX, AdafruitGFX needs to be installed. The library 
 
 
 ## TM16xxButtons class
-The _TM16xxButtons_ class enlarges the footprint a bit, but based on the popular [OneButton](https://github.com/mathertel/OneButton) library, it adds more advanced methods to use buttons. Next to simply polling the state of each button, you can define callback functions that will be called when a button is released, clicked, double-clicked or long pressed. To use this class on top of the base class, all you need to do is include the proper headers and instantiate the buttons object, refering to the chip specific class, for example:
+The _TM16xxButtons_ class enlarges the footprint a bit, but based on the popular [OneButton](https://github.com/mathertel/OneButton) library, it adds more advanced methods to use buttons. Next to simply polling the state of each button, you can define callback functions that will be called when a button is released, clicked, double-clicked or long pressed. To use this class on top of the base class, all you need to do is include the proper headers and instantiate the buttons object, referring to the chip specific class, for example:
 ```C++
 #include <TM1638.h>
 #include <TM16xxButtons.h>
@@ -296,7 +296,7 @@ Functionality in original library by Ricardo Batista:
 - The current version of this library supports ESP8266/ESP32, Atmel ATmega (e.g. ATmega328 and ATmega168) and Atmel ATtiny MCUs. Due to the required memory, the smallest ATtiny MCU supported is the ATtiny44. Compatible MCUs such as LGT8F328P are also supported. Raspberry Pi Pico RP2040 is supported too (tested with core 2.5.2 by Earle Philhower). Support for CH32 RiscV was added in 2024. STM32 was reported to work too but some more testing would be nice. Please let me know if you've successfully used this library with other MCUs.
 - The TM16xx chips offer no support for daisychaining multiple chips, but when separate latch lines are used the data and clock lines can be shared for combined displays. For two wire modules the data line can be shared when using separate clock lines.
 - It is possible to define multiple display objects for multiple different modules (see the TM1638_TM1637ex_two_modules example). The library now supports combining multiple 7-segment or 14-segment modules into one display using the TM16xxDisplay class (example for combined TM16xxDisplay yet to be added). 
-- The TM16xxMatrixGFX class does support combining multiple LED Matrix module into one large matrix. 
+- The TM16xxMatrixGFX class does support combining multiple LED Matrix modules into one large matrix. 
 - the TM1640 supports up to sixteen 7-segment digits, eight 14-segment digits or an 8x16 LED matrix. The TM1640Anode class can be used with a Common Anode configuration to support 8 digits of 16 segments, such as the 5241BS 14-segment plus dot LED display (example for combined TM1640Anode yet to be added).
 - The QYF-TM1638 module (TM1638 with common anode display and 4x4 keyboard) is fully supported. Please note that while multiple buttons can be pressed, pressing more than two buttons can give faulty results due to the lack of short-out preventing diodes on the module.
 - The popular TM1638 LED & KEY module comes in a number of varieties. My version has some odd button wiring sequence: S1=KS1, S5=KS2, S2=KS3, S6=KS4, S3=KS5, S7=KS6, S4=KS7, S8=KS8
@@ -305,7 +305,7 @@ Functionality in original library by Ricardo Batista:
 - The TM1652 allows more levels of LED dimming. For uniformity only 8 levels of duty cycle are supported. Additionally drive current can be specified.
 - The TM1668 class has experimental support for using RGB LEDs on Grids 5-7. Some information about the wiring can be found in the example code. In future versions this functionality may be removed or replaced by a specific class for using RGB LEDs.
 - The TM1680 has 8x24 outputs which sounds ideal for creating a 8x8 RGB matrix. Use the separate [TM1680MatrixGFX library](https://github.com/maxint-rd/TM1680MatrixGFX) if you need colours (currently only for the BTL-350 display). Unfortunately the TM1680 doesn't support individual LED brightness, only intensity of the whole display.
-- The WeMOS D1 mini Matrix LED Shield and the TM1640 Mini LED Matrix 8x16 by Maxint R&D have R1 on the right-top. Call setMirror(true) to reverse the x-mirrorring.
+- The WeMOS D1 mini Matrix LED Shield and the TM1640 Mini LED Matrix 8x16 by Maxint R&D have R1 on the right-top. Call setMirror(true) to reverse the x-mirroring.
 - When using TM16xxButtons, the amount of memory used can become too large. To preserve RAM memory on smaller MCUs such as the ATtiny84 and ATtiny85, the number of buttons tracked is limited to 2 combined button presses. This can be changed by setting the maximum button slots in the TM16xxButtons.h header file:
 ```C++
 #define TM16XX_BUTTONS_MAXBUTTONSLOTS 2   // Note: changing this define requires recompilation of the library
@@ -323,7 +323,7 @@ Some users found a TM16xx chip in their device and shared their experience:
 - [TM1623 in the vTech 1546 Touch & Learn Activity Desk](https://github.com/maxint-rd/TM16xx/issues/65#issuecomment-2893072549) - nice 7x7 LED matrix teaching children their ABC
 - [TM1628 in a Royal Sovereign BDH-450 dehumidifier](https://github.com/maxint-rd/TM16xx/issues/45)  - nice mod to make a dumb device smarter
 - [Compatible ARTSCHIP HT1628B in DVD player](https://github.com/maxint-rd/TM16xx/issues/69#issuecomment-3568216112) - don't let a good display module go to waste
-- [AIP1629B (TM1629) in Ukranian power stabalizer](https://github.com/maxint-rd/TM16xx/issues/52) - 10kVA protected AC power
+- [AIP1629B (TM1629) in Ukrainian power stabilizer](https://github.com/maxint-rd/TM16xx/issues/52) - 10kVA protected AC power
 - [TM1652 in the Xiaomi XIAO AI Smart Alarm Clock](https://github.com/maxint-rd/TM16xx/issues/41#issue-1940161388) - make it smarter with NTP
 - [TM1680 in the Denver BTL - 350 bluetooth speaker](https://github.com/maxint-rd/TM16xx/issues/2#issuecomment-1406738635) - make sense of a 11x11 RGB matrix.
   ___NEW___ - Use the separate [TM1680MatrixGFX library](https://github.com/maxint-rd/TM1680MatrixGFX) if you have a BTL-350 display.
